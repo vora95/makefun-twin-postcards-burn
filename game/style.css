@@ -75,6 +75,37 @@ canvas{width:100%;height:auto;cursor:crosshair}
 .overlay-card h2{margin:4px 0 6px;font-size:30px}
 .overlay-card p{font-size:17px;color:#5c4a2c;margin:0}
 #overlay-stars{font-size:38px;color:var(--gold);letter-spacing:8px;margin:6px 0 14px;text-shadow:0 2px 0 var(--ink)}
+#mode-pills{display:flex;gap:0;background:var(--card);border:2px solid var(--ink);
+  border-radius:999px;padding:3px;box-shadow:0 3px 0 var(--ink)}
+.mode-pill{border:none;box-shadow:none;border-radius:999px;padding:4px 13px;background:transparent;font-size:14px}
+.mode-pill:hover{transform:none}
+.mode-pill.active{background:var(--accent2);color:#fff}
+.mode-pill[data-mode="blitz"].active{background:var(--accent)}
+.mode-pill[data-mode="zen"].active{background:#5aa7c7}
+.dot{width:25px;height:25px;font-size:12px}
+.hud-buttons{display:flex;flex-direction:column;gap:6px}
+.hud-buttons button{flex:1}
+#btn-lens{background:linear-gradient(150deg,#d8ecff,#a8d4f0)}
+#btn-lens[aria-pressed="true"]{background:var(--gold);color:#fff}
+#hud-time.danger{color:#e94f64;animation:pulse .6s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.streak{background:linear-gradient(150deg,#ff9d5c,#e94f64);color:#fff;font-weight:700;
+  border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;letter-spacing:1px}
+#lens{position:fixed;width:168px;height:168px;border-radius:50%;border:4px solid var(--ink);
+  box-shadow:0 10px 28px rgba(43,33,24,.45),inset 0 0 0 3px #fff8e7;overflow:hidden;
+  pointer-events:none;z-index:9;background:#dceef5}
+#lens[hidden]{display:none}
+#lens canvas{width:168px;height:168px}
+#lens span{position:absolute;right:16px;bottom:12px;background:var(--ink);color:#ffe9b8;
+  font:700 13px Georgia,serif;border-radius:999px;padding:1px 8px}
+.canvas-wrap{position:relative}
+#overlay-map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.map-chip{border:2px solid var(--line);border-radius:9px;padding:5px 4px;font-size:12px;
+  background:#f3e5c3;color:#8a6f3f;line-height:1.25}
+.map-chip b{display:block;font-size:15px}
+.map-chip.done{background:#bfe6da;border-color:var(--accent2);color:var(--ink)}
+.map-chip.now{background:#ffe1a1;border-color:var(--accent);color:var(--ink)}
+.overlay-card{max-width:520px}
 @media (max-width:900px){
   #hud{grid-template-columns:1fr 1fr}
   #board{grid-template-columns:1fr}

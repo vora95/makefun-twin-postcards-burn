@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin Postcards — 6 scenes, 54 lies, one copy is lying</title>
+<title>Twin Postcards — 8 scenes, 85 lies, 3 modes, one copy is lying</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,9 +13,14 @@
       <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
       <div>
         <h1>Twin Postcards</h1>
-        <p>6 painted scenes · 54 lies · one copy is lying</p>
+        <p>8 scenes · 85 lies · 3 modes</p>
       </div>
     </div>
+    <nav id="mode-pills" aria-label="Game mode">
+      <button type="button" class="mode-pill active" data-mode="classic" title="Classic: wrong taps cost points and time">Classic</button>
+      <button type="button" class="mode-pill" data-mode="blitz" title="Blitz: beat the countdown">⚡ Blitz</button>
+      <button type="button" class="mode-pill" data-mode="zen" title="Zen: no time penalties">Zen</button>
+    </nav>
     <div id="level-dots" aria-label="Levels"></div>
     <div class="top-actions">
       <button id="btn-sound" type="button" title="Sound on/off">♪</button>
@@ -31,20 +36,24 @@
     </div>
     <div class="hud-card remain-card">
       <span class="hud-label">Still hiding</span>
-      <strong><span id="hud-remain">7</span><small id="hud-total"> / 7 differences</small></strong>
+      <strong><span id="hud-remain">8</span><small id="hud-total"> / 8 differences</small></strong>
       <div id="remain-pips" aria-hidden="true"></div>
     </div>
     <div class="hud-card">
-      <span class="hud-label">Time</span>
+      <span class="hud-label" id="hud-time-label">Time</span>
       <strong id="hud-time">0:00</strong>
       <small id="hud-best">best —</small>
     </div>
-    <div class="hud-card">
+    <div class="hud-card score-card">
       <span class="hud-label">Score</span>
       <strong id="hud-score">0</strong>
       <small id="hud-mistakes">0 wrong taps</small>
+      <span id="hud-streak" class="streak" hidden>STREAK ×2</span>
     </div>
-    <button id="btn-hint" type="button">Hint <span id="hint-count">×3</span></button>
+    <div class="hud-buttons">
+      <button id="btn-lens" type="button" aria-pressed="false" title="Magnifier lens, 2x (M)">Lens 2×</button>
+      <button id="btn-hint" type="button">Hint <span id="hint-count">×3</span></button>
+    </div>
   </section>
 
   <section id="board">
@@ -58,6 +67,7 @@
       <div class="canvas-wrap"><canvas id="cv-right" width="560" height="420"></canvas></div>
     </figure>
   </section>
+  <div id="lens" hidden><canvas id="lens-canvas" width="168" height="168"></canvas><span>2×</span></div>
 
   <footer id="bottombar">
     <p id="message">Compare the two postcards and click every difference you find.</p>
@@ -73,6 +83,7 @@
       <h2 id="overlay-title">Postcard solved!</h2>
       <p id="overlay-body"></p>
       <div id="overlay-stars" aria-label="Stars"></div>
+      <div id="overlay-map" aria-label="Postcard map"></div>
       <button id="btn-overlay-next" type="button" class="primary big">Next postcard →</button>
     </div>
   </div>

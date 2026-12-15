@@ -1,7 +1,7 @@
 // Twin Postcards — hand-in program (Node 22, standard library only).
 // The game itself is plain static files under game/ (no network, no build
-// step): six procedurally painted postcards, each copied with a handful of
-// mutated objects for the player to spot.
+// step): eight procedurally painted postcards, 85 differences, three modes
+// (Classic, Blitz countdown, Zen), streak bonuses and a 2x magnifier lens.
 // Copies this repository's game/ and screenshots/ to /output (or
 // MAKEFUN_OUTPUT_DIR outside the grader) and writes dossier.json with the
 // kit's vendored buildDossier, byte for byte as the gate rebuilds it.
