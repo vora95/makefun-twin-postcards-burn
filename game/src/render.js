@@ -47,9 +47,20 @@ const BACKDROPS = {
   bakery(ctx) {
     ctx.fillStyle = grad(ctx, [[0, '#f7dfba'], [0.8, '#f3cf9e'], [1, '#e0b47e']]);
     ctx.fillRect(0, 0, 560, 420);
+    // warm window glow + paper grain stripes, so the cover scene feels lit
+    const glow = ctx.createRadialGradient(280, 190, 40, 280, 190, 340);
+    glow.addColorStop(0, 'rgba(255,236,180,.75)');
+    glow.addColorStop(0.55, 'rgba(255,205,130,.28)');
+    glow.addColorStop(1, 'rgba(255,205,130,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 560, 420);
     ctx.fillStyle = 'rgba(138,90,59,.18)';
     for (let x = 0; x < 560; x += 56) ctx.fillRect(x, 0, 3, 420);
+    ctx.fillStyle = 'rgba(255,248,231,.35)';
+    ctx.beginPath(); ctx.ellipse(280, 398, 250, 16, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#8a5a3b'; ctx.fillRect(0, 392, 560, 28);
+    ctx.fillStyle = 'rgba(255,220,160,.5)';
+    ctx.beginPath(); ctx.ellipse(280, 396, 230, 7, 0, 0, 7); ctx.fill();
   },
 };
 

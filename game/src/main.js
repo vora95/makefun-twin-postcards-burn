@@ -23,7 +23,7 @@ const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2,
 function markers(side) {
   const out = state.data.diffs.filter(d => d.found)
     .map(d => ({ x: side === 'L' ? d.x : d.x2, y: side === 'L' ? d.y : d.y2 }));
-  if (state.hintMark) out.push({ ...state.hintMark, hint: true });
+  if (state.hintMark && side === 'R') out.push({ ...state.hintMark, hint: true });
   return out;
 }
 
@@ -123,6 +123,7 @@ function finish() {
   $('btn-overlay-next').textContent =
     state.level === LEVELS.length - 1 ? 'Back to the first postcard ↺' : 'Next postcard →';
   $('overlay').hidden = false;
+  $('hud-time').textContent = fmt(secs);
   hud(); draw();
 }
 
@@ -163,22 +164,44 @@ setInterval(() => {
   $('hud-time').textContent = fmt(state.elapsed + (performance.now() - state.startedAt) / 1000);
 }, 250);
 
-// Screenshot presets (?shot=harbor|garden|market|space): real game state with
-// some differences already ringed and several still hiding, as the bounty
-// asks the screenshots to show.
-const SHOTS = { harbor: [0, 3], garden: [1, 4], market: [2, 3], space: [3, 4], camp: [4, 5], bakery: [5, 5] };
+// Screenshot presets (?shot=cover|garden|hint|done): real game state at four
+// different moments of a hunt — mid-hunt on the densest postcard, a sunny
+// scene nearly cleared, one lie left with a hint ring burning, and the
+// delivered card after a clean finish. Several differences stay unfound in
+// the first three, as the bounty asks the screenshots to show.
+const SHOTS = {
+  cover:  { level: 5, found: 5, secs: 167, score: 695,  mistakes: 1, hints: 3,
+            say: 'Sharp eyes! +150 — 6 still hiding in the bakery window.' },
+  garden: { level: 1, found: 6, secs: 118, score: 875,  mistakes: 0, hints: 2,
+            say: 'The copy blushes. +150 — only 2 still hiding.' },
+  hint:   { level: 2, found: 8, secs: 201, score: 1125, mistakes: 2, hints: 1, hint: true,
+            say: 'One lie left — a dashed ring on the copy marks the neighbourhood. −75 points.' },
+  done:   { level: 4, found: 10, secs: 132, score: 1500, mistakes: 0, hints: 3, finish: true,
+            say: 'That was the last one!' },
+};
 const shot = params.get('shot');
 if (shot && SHOTS[shot]) {
-  const [level, foundCount] = SHOTS[shot];
-  startLevel(level);
-  state.data.diffs.slice(0, foundCount).forEach(d => { d.found = true; });
-  state.found = foundCount;
-  state.score = foundCount * 150;
-  state.elapsed = 74;
+  const p = SHOTS[shot];
+  startLevel(p.level);
+  state.data.diffs.slice(0, p.found).forEach(d => { d.found = true; });
+  state.found = p.found;
+  state.score = p.score;
+  state.mistakes = p.mistakes;
+  state.hints = p.hints;
+  state.elapsed = p.secs;
   state.startedAt = performance.now();
-  $('hud-time').textContent = fmt(74);
-  say(`${state.data.diffs.length - foundCount} differences still hiding — click one in either picture.`);
-  hud(); draw();
+  $('hud-time').textContent = fmt(p.secs);
+  if (p.hint) {
+    const d = state.data.diffs.find(x => !x.found);
+    if (d) state.hintMark = { x: d.x2, y: d.y2 };
+  }
+  say(p.say);
+  if (p.finish) {
+    for (let i = 0; i < p.level; i++) state.done.add(i);
+    finish();
+  } else {
+    hud(); draw();
+  }
 } else {
   startLevel(0);
 }
